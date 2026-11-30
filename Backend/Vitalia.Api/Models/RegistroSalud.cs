@@ -1,19 +1,22 @@
+using System.Text.Json.Serialization;
+
 namespace Vitalia.Api.Models;
 
-// Una medición de salud cargada por el usuario (peso, pulso, etc.). Tabla "RegistrosSalud".
+// Una medición personal (peso, frecuencia cardíaca, notas). Tabla "RegistrosSalud".
+// En la interfaz se muestra como "Signos vitales".
 public class RegistroSalud
 {
     public int Id { get; set; }
 
-    // Clave foránea: a qué usuario pertenece el registro.
+    // Clave foránea: dueño del registro (lo asigna el backend).
     public int UsuarioId { get; set; }
 
-    // Navegación hacia el usuario.
+    [JsonIgnore]
     public Usuario? Usuario { get; set; }
 
     public DateTime Fecha { get; set; }
 
-    // Los valores son opcionales: el usuario carga solo lo que mide.
+    // Los valores son opcionales: la persona carga solo lo que mide.
     public decimal? PesoKg { get; set; }
 
     public int? FrecuenciaCardiaca { get; set; }

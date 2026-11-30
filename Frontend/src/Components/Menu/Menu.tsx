@@ -1,7 +1,16 @@
 import './Menu.css'
 
-// Las tres secciones de la aplicación.
-export type Seccion = 'usuarios' | 'turnos' | 'registros'
+// Las secciones de la aplicación.
+export type Seccion =
+  | 'inicio'
+  | 'perfil'
+  | 'antecedentes'
+  | 'alergias'
+  | 'medicamentos'
+  | 'consultas'
+  | 'estudios'
+  | 'vacunas'
+  | 'registros'
 
 interface PropsMenu {
   seccionActiva: Seccion
@@ -11,9 +20,15 @@ interface PropsMenu {
 // Barra superior con un botón por sección. El estado vive en App.tsx.
 export default function Menu({ seccionActiva, onCambiarSeccion }: PropsMenu) {
   const opciones: { valor: Seccion; texto: string }[] = [
-    { valor: 'usuarios', texto: 'Usuarios' },
-    { valor: 'turnos', texto: 'Turnos' },
-    { valor: 'registros', texto: 'Registros de salud' },
+    { valor: 'inicio', texto: 'Inicio' },
+    { valor: 'perfil', texto: 'Mi perfil' },
+    { valor: 'antecedentes', texto: 'Antecedentes' },
+    { valor: 'alergias', texto: 'Alergias' },
+    { valor: 'medicamentos', texto: 'Medicamentos' },
+    { valor: 'consultas', texto: 'Consultas' },
+    { valor: 'estudios', texto: 'Estudios' },
+    { valor: 'vacunas', texto: 'Vacunas' },
+    { valor: 'registros', texto: 'Signos vitales' },
   ]
 
   return (

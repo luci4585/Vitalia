@@ -3,6 +3,7 @@ using Vitalia.Api.Models;
 namespace Vitalia.Api.Data;
 
 // Carga datos ficticios para probar la API. Solo se usa en modo Development.
+// Los datos son inventados: no contienen información médica real.
 public static class DatosDePrueba
 {
     public static void Cargar(VitaliaDbContext db)
@@ -13,23 +14,37 @@ public static class DatosDePrueba
             return;
         }
 
-        var usuarios = new List<Usuario>
+        var persona = new Usuario
         {
-            new() { Nombre = "Ana Gómez", Email = "ana@ejemplo.com", Telefono = "1111-1111", FechaNacimiento = new DateTime(1990, 5, 14) },
-            new() { Nombre = "Luis Pérez", Email = "luis@ejemplo.com", Telefono = "2222-2222", FechaNacimiento = new DateTime(1985, 11, 2) }
+            Nombre = "Ana",
+            Apellido = "Gómez",
+            Email = "ana@ejemplo.com",
+            Telefono = "1111-1111",
+            FechaNacimiento = new DateTime(1990, 5, 14),
+            Sexo = null,
+            GrupoSanguineo = null,
+            InformacionAdicional = null
         };
-        db.Usuarios.AddRange(usuarios);
-        db.SaveChanges(); // Al guardar, la base asigna los Id a los usuarios.
+        db.Usuarios.Add(persona);
+        db.SaveChanges(); // Al guardar, la base asigna el Id al usuario.
 
-        db.Turnos.AddRange(
-            new Turno { UsuarioId = usuarios[0].Id, FechaHora = new DateTime(2026, 12, 1, 10, 0, 0), Motivo = "Control general", Estado = "Confirmado" },
-            new Turno { UsuarioId = usuarios[1].Id, FechaHora = new DateTime(2026, 12, 3, 16, 30, 0), Motivo = "Dolor de espalda", Estado = "Pendiente" }
-        );
+        db.Consultas.Add(new Consulta
+        {
+            UsuarioId = persona.Id,
+            FechaHora = new DateTime(2026, 12, 1, 10, 0, 0),
+            Motivo = "Control general",
+            Especialidad = "Clínica general",
+            Observaciones = "Dato de prueba"
+        });
 
-        db.RegistrosSalud.AddRange(
-            new RegistroSalud { UsuarioId = usuarios[0].Id, Fecha = new DateTime(2026, 11, 10), PesoKg = 62.5m, FrecuenciaCardiaca = 72, Notas = "Después de caminar" },
-            new RegistroSalud { UsuarioId = usuarios[1].Id, Fecha = new DateTime(2026, 11, 12), PesoKg = 80.1m, FrecuenciaCardiaca = 80, Notas = null }
-        );
+        db.RegistrosSalud.Add(new RegistroSalud
+        {
+            UsuarioId = persona.Id,
+            Fecha = new DateTime(2026, 11, 10),
+            PesoKg = 62.5m,
+            FrecuenciaCardiaca = 72,
+            Notas = "Dato de prueba"
+        });
 
         db.SaveChanges();
     }

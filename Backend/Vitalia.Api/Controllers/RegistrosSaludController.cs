@@ -1,34 +1,41 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Vitalia.Api.Data;
+using Vitalia.Api.Dtos;
 using Vitalia.Api.Models;
 
 namespace Vitalia.Api.Controllers;
 
-// Ruta base: /api/RegistrosSalud
+// Ruta base: /api/RegistrosSalud. Se muestra en la interfaz como "Signos vitales".
 [ApiController]
 [Route("api/[controller]")]
 public class RegistrosSaludController : ControllerBase
 {
     private readonly VitaliaDbContext _db;
+    private readonly Propietario _propietario;
 
-    public RegistrosSaludController(VitaliaDbContext db)
+    public RegistrosSaludController(VitaliaDbContext db, Propietario propietario)
     {
         _db = db;
+        _propietario = propietario;
     }
 
     // GET: /api/RegistrosSalud
     [HttpGet]
     public async Task<ActionResult<List<RegistroSalud>>> ObtenerTodos()
     {
-        return await _db.RegistrosSalud.Include(r => r.Usuario).ToListAsync();
+        return await _db.RegistrosSalud
+            .Where(r => r.UsuarioId == _propietario.UsuarioId)
+            .OrderByDescending(r => r.Fecha)
+            .ToListAsync();
     }
 
     // GET: /api/RegistrosSalud/1
     [HttpGet("{id}")]
     public async Task<ActionResult<RegistroSalud>> ObtenerPorId(int id)
     {
-        var registro = await _db.RegistrosSalud.Include(r => r.Usuario).FirstOrDefaultAsync(r => r.Id == id);
+        var registro = await _db.RegistrosSalud
+            .FirstOrDefaultAsync(r => r.Id == id && r.UsuarioId == _propietario.UsuarioId);
         if (registro == null)
         {
             return NotFound();
@@ -38,13 +45,16 @@ public class RegistrosSaludController : ControllerBase
 
     // POST: /api/RegistrosSalud
     [HttpPost]
-    public async Task<ActionResult<RegistroSalud>> Crear(RegistroSalud nuevo)
+    public async Task<ActionResult<RegistroSalud>> Crear(RegistroSaludDto datos)
     {
-        var usuarioExiste = await _db.Usuarios.AnyAsync(u => u.Id == nuevo.UsuarioId);
-        if (!usuarioExiste)
+        var nuevo = new RegistroSalud
         {
-            return BadRequest("El usuario indicado no existe.");
-        }
+            UsuarioId = _propietario.UsuarioId,
+            Fecha = datos.Fecha,
+            PesoKg = datos.PesoKg,
+            FrecuenciaCardiaca = datos.FrecuenciaCardiaca,
+            Notas = datos.Notas
+        };
 
         _db.RegistrosSalud.Add(nuevo);
         await _db.SaveChangesAsync();
@@ -54,9 +64,10 @@ public class RegistrosSaludController : ControllerBase
 
     // PUT: /api/RegistrosSalud/1
     [HttpPut("{id}")]
-    public async Task<IActionResult> Actualizar(int id, RegistroSalud datos)
+    public async Task<IActionResult> Actualizar(int id, RegistroSaludDto datos)
     {
-        var registro = await _db.RegistrosSalud.FindAsync(id);
+        var registro = await _db.RegistrosSalud
+            .FirstOrDefaultAsync(r => r.Id == id && r.UsuarioId == _propietario.UsuarioId);
         if (registro == null)
         {
             return NotFound();
@@ -75,7 +86,8 @@ public class RegistrosSaludController : ControllerBase
     [HttpDelete("{id}")]
     public async Task<IActionResult> Eliminar(int id)
     {
-        var registro = await _db.RegistrosSalud.FindAsync(id);
+        var registro = await _db.RegistrosSalud
+            .FirstOrDefaultAsync(r => r.Id == id && r.UsuarioId == _propietario.UsuarioId);
         if (registro == null)
         {
             return NotFound();

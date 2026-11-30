@@ -1,13 +1,14 @@
-using System.Text.Json.Serialization;
-
 namespace Vitalia.Api.Models;
 
-// Una persona que usa Vitalia. Se convierte en una tabla "Usuarios" en MySQL.
+// Perfil de la persona dueña del historial médico. Tabla "Usuarios".
+// Es un único registro: Vitalia no administra varias personas.
 public class Usuario
 {
     public int Id { get; set; }
 
     public string Nombre { get; set; } = string.Empty;
+
+    public string Apellido { get; set; } = string.Empty;
 
     public string Email { get; set; } = string.Empty;
 
@@ -15,11 +16,10 @@ public class Usuario
 
     public DateTime FechaNacimiento { get; set; }
 
-    // Relaciones: un usuario tiene muchos turnos y muchos registros de salud.
-    // [JsonIgnore] evita que se envíen en el JSON (y así no hay bucles infinitos).
-    [JsonIgnore]
-    public List<Turno> Turnos { get; set; } = new();
+    // Opcionales: la persona completa solo lo que desea registrar.
+    public string? Sexo { get; set; }
 
-    [JsonIgnore]
-    public List<RegistroSalud> RegistrosSalud { get; set; } = new();
+    public string? GrupoSanguineo { get; set; }
+
+    public string? InformacionAdicional { get; set; }
 }

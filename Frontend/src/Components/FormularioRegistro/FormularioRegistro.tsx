@@ -1,22 +1,20 @@
 import type { FormEvent } from 'react'
 import type { IRegistroSalud } from '../../Interfaces/IRegistroSalud'
-import type { IUsuario } from '../../Interfaces/IUsuario'
 
 interface PropsFormularioRegistro {
   registro?: IRegistroSalud // si viene, edita; si no, crea
-  usuarios: IUsuario[]
-  onGuardar: (datos: Omit<IRegistroSalud, 'id' | 'usuario'>) => void
+  onGuardar: (datos: Omit<IRegistroSalud, 'id' | 'usuarioId'>) => void
   onCancelar: () => void
 }
 
-// Formulario de registro de salud. Los valores numéricos son opcionales.
-export default function FormularioRegistro({ registro, usuarios, onGuardar, onCancelar }: PropsFormularioRegistro) {
+// Formulario de signos vitales. Los valores numéricos son opcionales.
+// El dueño del registro lo asigna el backend: no se envía desde aquí.
+export default function FormularioRegistro({ registro, onGuardar, onCancelar }: PropsFormularioRegistro) {
   function manejarEnvio(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     const datos = new FormData(evento.currentTarget)
 
     onGuardar({
-      usuarioId: registro?.usuarioId ?? Number(datos.get('usuarioId')),
       fecha: String(datos.get('fecha')),
       pesoKg: datos.get('pesoKg') ? Number(datos.get('pesoKg')) : null,
       frecuenciaCardiaca: datos.get('frecuenciaCardiaca') ? Number(datos.get('frecuenciaCardiaca')) : null,
@@ -26,21 +24,6 @@ export default function FormularioRegistro({ registro, usuarios, onGuardar, onCa
 
   return (
     <form className="formulario" onSubmit={manejarEnvio}>
-      {!registro && (
-        <label>
-          Usuario
-          <select name="usuarioId" required defaultValue="">
-            <option value="" disabled>
-              Elegí un usuario
-            </option>
-            {usuarios.map((usuario) => (
-              <option key={usuario.id} value={usuario.id}>
-                {usuario.nombre}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
       <label>
         Fecha
         <input name="fecha" type="date" required defaultValue={registro?.fecha.slice(0, 10) ?? ''} />

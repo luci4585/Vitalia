@@ -1,23 +1,20 @@
 import { useEffect, useState } from 'react'
 import Swal from 'sweetalert2'
 import { useRegistrosSaludApi } from '../../Hooks/useRegistrosSaludApi'
-import { useUsuariosApi } from '../../Hooks/useUsuariosApi'
 import type { IRegistroSalud } from '../../Interfaces/IRegistroSalud'
 import FormularioRegistro from '../FormularioRegistro/FormularioRegistro'
 import Modal from '../Modal/Modal'
 
-// Sección de registros de salud: tabla, alta, edición y borrado.
+// Sección de signos vitales (tabla RegistrosSalud): tabla, alta, edición y borrado.
 export default function SeccionRegistros() {
   const { registros, cargando, cargarRegistros, crearRegistro, actualizarRegistro, eliminarRegistro } =
     useRegistrosSaludApi()
-  const { usuarios, cargarUsuarios } = useUsuariosApi() // para el select del formulario
 
   const [mostrarModal, setMostrarModal] = useState(false)
   const [registroEditando, setRegistroEditando] = useState<IRegistroSalud | undefined>(undefined)
 
   useEffect(() => {
     cargarRegistros()
-    cargarUsuarios()
   }, [])
 
   function abrirNuevo() {
@@ -30,10 +27,10 @@ export default function SeccionRegistros() {
     setMostrarModal(true)
   }
 
-  async function guardar(datos: Omit<IRegistroSalud, 'id' | 'usuario'>) {
+  async function guardar(datos: Omit<IRegistroSalud, 'id' | 'usuarioId'>) {
     try {
       if (registroEditando) {
-        await actualizarRegistro({ id: registroEditando.id, ...datos })
+        await actualizarRegistro({ id: registroEditando.id, usuarioId: registroEditando.usuarioId, ...datos })
       } else {
         await crearRegistro(datos)
       }
@@ -71,20 +68,21 @@ export default function SeccionRegistros() {
   return (
     <section>
       <div className="seccion-cabecera">
-        <h1>Registros de salud</h1>
+        <h1>Signos vitales</h1>
         <button type="button" className="boton" onClick={abrirNuevo}>
           Nuevo registro
         </button>
       </div>
 
       {cargando && <p>Cargando...</p>}
-      {!cargando && registros.length === 0 && <p>No hay registros cargados.</p>}
+      {!cargando && registros.length === 0 && (
+        <p>Todavía no registraste signos vitales. Podés agregar tu primera medición con “Nuevo registro”.</p>
+      )}
 
       {registros.length > 0 && (
         <table className="tabla">
           <thead>
             <tr>
-              <th>Usuario</th>
               <th>Fecha</th>
               <th>Peso (kg)</th>
               <th>Frec. cardíaca</th>
@@ -95,7 +93,6 @@ export default function SeccionRegistros() {
           <tbody>
             {registros.map((registro) => (
               <tr key={registro.id}>
-                <td>{registro.usuario?.nombre ?? `#${registro.usuarioId}`}</td>
                 <td>{registro.fecha.slice(0, 10)}</td>
                 <td>{registro.pesoKg ?? '-'}</td>
                 <td>{registro.frecuenciaCardiaca ?? '-'}</td>
@@ -116,12 +113,11 @@ export default function SeccionRegistros() {
 
       {mostrarModal && (
         <Modal
-          titulo={registroEditando ? 'Editar registro' : 'Nuevo registro'}
+          titulo={registroEditando ? 'Editar signos vitales' : 'Nuevo registro de signos vitales'}
           onCerrar={() => setMostrarModal(false)}
         >
           <FormularioRegistro
             registro={registroEditando}
-            usuarios={usuarios}
             onGuardar={guardar}
             onCancelar={() => setMostrarModal(false)}
           />

@@ -11,13 +11,18 @@ public class VitaliaDbContext : DbContext
     }
 
     public DbSet<Usuario> Usuarios => Set<Usuario>();
-    public DbSet<Turno> Turnos => Set<Turno>();
+    public DbSet<Consulta> Consultas => Set<Consulta>();
     public DbSet<RegistroSalud> RegistrosSalud => Set<RegistroSalud>();
+    public DbSet<Antecedente> Antecedentes => Set<Antecedente>();
+    public DbSet<Alergia> Alergias => Set<Alergia>();
+    public DbSet<Medicamento> Medicamentos => Set<Medicamento>();
+    public DbSet<Estudio> Estudios => Set<Estudio>();
+    public DbSet<Vacuna> Vacunas => Set<Vacuna>();
 
     // Configuración de tablas y relaciones.
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // El email de cada usuario no puede repetirse.
+        // El email no puede repetirse.
         modelBuilder.Entity<Usuario>()
             .HasIndex(u => u.Email)
             .IsUnique();
@@ -27,18 +32,48 @@ public class VitaliaDbContext : DbContext
             .Property(r => r.PesoKg)
             .HasPrecision(5, 2);
 
-        // Usuario 1 --- N Turnos. Si se borra el usuario, se borran sus turnos.
-        modelBuilder.Entity<Turno>()
-            .HasOne(t => t.Usuario)
-            .WithMany(u => u.Turnos)
-            .HasForeignKey(t => t.UsuarioId)
+        // Cada registro pertenece a un único usuario (el propietario).
+        // Si se borra el usuario, se borran sus registros.
+        modelBuilder.Entity<Consulta>()
+            .HasOne(c => c.Usuario)
+            .WithMany()
+            .HasForeignKey(c => c.UsuarioId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Usuario 1 --- N RegistrosSalud. Si se borra el usuario, se borran sus registros.
         modelBuilder.Entity<RegistroSalud>()
             .HasOne(r => r.Usuario)
-            .WithMany(u => u.RegistrosSalud)
+            .WithMany()
             .HasForeignKey(r => r.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Antecedente>()
+            .HasOne(a => a.Usuario)
+            .WithMany()
+            .HasForeignKey(a => a.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Alergia>()
+            .HasOne(a => a.Usuario)
+            .WithMany()
+            .HasForeignKey(a => a.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Medicamento>()
+            .HasOne(m => m.Usuario)
+            .WithMany()
+            .HasForeignKey(m => m.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Estudio>()
+            .HasOne(e => e.Usuario)
+            .WithMany()
+            .HasForeignKey(e => e.UsuarioId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Vacuna>()
+            .HasOne(v => v.Usuario)
+            .WithMany()
+            .HasForeignKey(v => v.UsuarioId)
             .OnDelete(DeleteBehavior.Cascade);
     }
 }

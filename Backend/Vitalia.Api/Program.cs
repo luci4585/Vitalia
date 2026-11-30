@@ -12,6 +12,15 @@ var connectionString = builder.Configuration.GetConnectionString("MySql");
 builder.Services.AddDbContext<VitaliaDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
+// Propietario: Id del usuario dueño de todos los registros. Sin él la API no arranca.
+var propietarioId = builder.Configuration.GetValue<int>("Propietario:UsuarioId");
+if (propietarioId <= 0)
+{
+    throw new InvalidOperationException(
+        "Falta 'Propietario:UsuarioId' en appsettings.json. Debe ser el Id de un usuario existente.");
+}
+builder.Services.AddSingleton(new Propietario(propietarioId));
+
 var app = builder.Build();
 
 // 2. Al iniciar: crea las tablas que falten y, en desarrollo, carga datos de prueba.
@@ -23,6 +32,13 @@ using (var scope = app.Services.CreateScope())
     if (app.Environment.IsDevelopment())
     {
         DatosDePrueba.Cargar(db);
+    }
+
+    // Comprobamos que el propietario configurado exista. No se elige otro usuario automáticamente.
+    if (!db.Usuarios.Any(u => u.Id == propietarioId))
+    {
+        throw new InvalidOperationException(
+            $"'Propietario:UsuarioId' = {propietarioId} no corresponde a ningún usuario existente.");
     }
 }
 

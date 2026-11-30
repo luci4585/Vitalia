@@ -1,35 +1,30 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Vitalia.Api.Data;
+using Vitalia.Api.Dtos;
 using Vitalia.Api.Models;
 
 namespace Vitalia.Api.Controllers;
 
-// Ruta base: /api/Usuarios
+// Ruta base: /api/Usuarios. Solo expone el perfil del propietario (Mi perfil).
 [ApiController]
 [Route("api/[controller]")]
 public class UsuariosController : ControllerBase
 {
     private readonly VitaliaDbContext _db;
+    private readonly Propietario _propietario;
 
-    // La base de datos se "inyecta" automáticamente por el constructor.
-    public UsuariosController(VitaliaDbContext db)
+    public UsuariosController(VitaliaDbContext db, Propietario propietario)
     {
         _db = db;
+        _propietario = propietario;
     }
 
-    // GET: /api/Usuarios
-    [HttpGet]
-    public async Task<ActionResult<List<Usuario>>> ObtenerTodos()
+    // GET: /api/Usuarios/perfil
+    [HttpGet("perfil")]
+    public async Task<ActionResult<Usuario>> ObtenerPerfil()
     {
-        return await _db.Usuarios.ToListAsync();
-    }
-
-    // GET: /api/Usuarios/1
-    [HttpGet("{id}")]
-    public async Task<ActionResult<Usuario>> ObtenerPorId(int id)
-    {
-        var usuario = await _db.Usuarios.FindAsync(id);
+        var usuario = await _db.Usuarios.FindAsync(_propietario.UsuarioId);
         if (usuario == null)
         {
             return NotFound();
@@ -37,52 +32,32 @@ public class UsuariosController : ControllerBase
         return usuario;
     }
 
-    // POST: /api/Usuarios
-    [HttpPost]
-    public async Task<ActionResult<Usuario>> Crear(Usuario nuevo)
+    // PUT: /api/Usuarios/perfil
+    [HttpPut("perfil")]
+    public async Task<IActionResult> ActualizarPerfil(PerfilDto datos)
     {
-        var emailYaExiste = await _db.Usuarios.AnyAsync(u => u.Email == nuevo.Email);
-        if (emailYaExiste)
-        {
-            return Conflict("Ya existe un usuario con ese email.");
-        }
-
-        _db.Usuarios.Add(nuevo);
-        await _db.SaveChangesAsync();
-
-        return CreatedAtAction(nameof(ObtenerPorId), new { id = nuevo.Id }, nuevo);
-    }
-
-    // PUT: /api/Usuarios/1
-    [HttpPut("{id}")]
-    public async Task<IActionResult> Actualizar(int id, Usuario datos)
-    {
-        var usuario = await _db.Usuarios.FindAsync(id);
+        var usuario = await _db.Usuarios.FindAsync(_propietario.UsuarioId);
         if (usuario == null)
         {
             return NotFound();
+        }
+
+        // El email debe ser único: si otra cuenta lo usa, avisamos en lugar de fallar con un error interno.
+        var emailEnUso = await _db.Usuarios.AnyAsync(u => u.Email == datos.Email && u.Id != usuario.Id);
+        if (emailEnUso)
+        {
+            return Conflict("Ya existe otra cuenta con ese email.");
         }
 
         usuario.Nombre = datos.Nombre;
+        usuario.Apellido = datos.Apellido;
         usuario.Email = datos.Email;
         usuario.Telefono = datos.Telefono;
         usuario.FechaNacimiento = datos.FechaNacimiento;
+        usuario.Sexo = datos.Sexo;
+        usuario.GrupoSanguineo = datos.GrupoSanguineo;
+        usuario.InformacionAdicional = datos.InformacionAdicional;
 
-        await _db.SaveChangesAsync();
-        return NoContent();
-    }
-
-    // DELETE: /api/Usuarios/1
-    [HttpDelete("{id}")]
-    public async Task<IActionResult> Eliminar(int id)
-    {
-        var usuario = await _db.Usuarios.FindAsync(id);
-        if (usuario == null)
-        {
-            return NotFound();
-        }
-
-        _db.Usuarios.Remove(usuario);
         await _db.SaveChangesAsync();
         return NoContent();
     }
