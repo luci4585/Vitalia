@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using Vitalia.Api.Models;
 
 namespace Vitalia.Api.Data;
@@ -22,6 +23,27 @@ public class VitaliaDbContext : DbContext
     // Configuración de tablas y relaciones.
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Fechas sin zona horaria (como datetime(6) en el esquema anterior de MySQL).
+        // Se guardan con Kind = Unspecified para que Npgsql no rechace fechas locales o UTC.
+        var fechaSinZona = new ValueConverter<DateTime, DateTime>(
+            v => DateTime.SpecifyKind(v, DateTimeKind.Unspecified), v => v);
+        var fechaSinZonaNullable = new ValueConverter<DateTime?, DateTime?>(
+            v => v.HasValue ? DateTime.SpecifyKind(v.Value, DateTimeKind.Unspecified) : v, v => v);
+
+        foreach (var propiedad in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetProperties()))
+        {
+            if (propiedad.ClrType == typeof(DateTime))
+            {
+                propiedad.SetValueConverter(fechaSinZona);
+                propiedad.SetColumnType("timestamp without time zone");
+            }
+            else if (propiedad.ClrType == typeof(DateTime?))
+            {
+                propiedad.SetValueConverter(fechaSinZonaNullable);
+                propiedad.SetColumnType("timestamp without time zone");
+            }
+        }
+
         // El email no puede repetirse.
         modelBuilder.Entity<Usuario>()
             .HasIndex(u => u.Email)

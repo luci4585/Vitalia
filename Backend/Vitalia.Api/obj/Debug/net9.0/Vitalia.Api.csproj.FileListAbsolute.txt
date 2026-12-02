@@ -31,8 +31,6 @@ C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Microsoft.Extensions.Primitives.dll
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Microsoft.OpenApi.dll
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Mono.TextTemplating.dll
-C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\MySqlConnector.dll
-C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Pomelo.EntityFrameworkCore.MySql.dll
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Swashbuckle.AspNetCore.Swagger.dll
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerGen.dll
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Swashbuckle.AspNetCore.SwaggerUI.dll
@@ -131,3 +129,5 @@ C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\obj\Debug\net9.0
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\obj\Debug\net9.0\Vitalia.Api.genruntimeconfig.cache
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\obj\Debug\net9.0\ref\Vitalia.Api.dll
 C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\obj\Debug\net9.0\Vitalia.Api.sourcelink.json
+C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Npgsql.dll
+C:\Users\Oasis Desktop\source\repos\Vitalia\Backend\Vitalia.Api\bin\Debug\net9.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll

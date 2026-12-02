@@ -3,14 +3,19 @@ using Vitalia.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Servicios: controladores (API), Swagger y la conexión a MySQL.
+// 1. Servicios: controladores (API), Swagger y la conexión a PostgreSQL.
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-var connectionString = builder.Configuration.GetConnectionString("MySql");
+var connectionString = builder.Configuration.GetConnectionString("Postgres");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Falta 'ConnectionStrings:Postgres'. Configurala con la variable de entorno ConnectionStrings__Postgres (ver Backend/README.md).");
+}
 builder.Services.AddDbContext<VitaliaDbContext>(options =>
-    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
+    options.UseNpgsql(connectionString));
 
 // Propietario: Id del usuario dueño de todos los registros. Sin él la API no arranca.
 var propietarioId = builder.Configuration.GetValue<int>("Propietario:UsuarioId");
