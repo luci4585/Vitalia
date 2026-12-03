@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Vitalia.Api.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -14,8 +15,13 @@ if (string.IsNullOrWhiteSpace(connectionString))
     throw new InvalidOperationException(
         "Falta 'ConnectionStrings:Postgres'. Configurala con la variable de entorno ConnectionStrings__Postgres (ver Backend/README.md).");
 }
+// Vitalia trabaja solo dentro de su esquema: las tablas, el historial de migraciones
+// y las consultas sin esquema explícito apuntan a 'vitalia'. Así convive con otros
+// proyectos (p. ej. KioscoProyect en 'kiosco') en la misma base.
+var npgsqlBuilder = new NpgsqlConnectionStringBuilder(connectionString) { SearchPath = VitaliaDbContext.Esquema };
 builder.Services.AddDbContext<VitaliaDbContext>(options =>
-    options.UseNpgsql(connectionString));
+    options.UseNpgsql(npgsqlBuilder.ConnectionString, npgsql =>
+        npgsql.MigrationsHistoryTable("__EFMigrationsHistory", VitaliaDbContext.Esquema)));
 
 // Propietario: Id del usuario dueño de todos los registros. Sin él la API no arranca.
 var propietarioId = builder.Configuration.GetValue<int>("Propietario:UsuarioId");
@@ -32,6 +38,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<VitaliaDbContext>();
+    // El esquema 'vitalia' debe existir antes (lo crea un administrador; ver Backend/README.md).
     db.Database.Migrate();
 
     if (app.Environment.IsDevelopment())

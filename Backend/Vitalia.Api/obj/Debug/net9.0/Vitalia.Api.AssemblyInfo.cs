@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Vitalia.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5267c0fa61c7c66a0db4bf967655bec110e07e5a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c689e33298b0a248643d518aeabc126502d087b1")]
 [assembly: System.Reflection.AssemblyProductAttribute("Vitalia.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Vitalia.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

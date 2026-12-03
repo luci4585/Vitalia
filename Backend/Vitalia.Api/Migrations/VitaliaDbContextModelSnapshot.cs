@@ -17,6 +17,7 @@ namespace Vitalia.Api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
+                .HasDefaultSchema("vitalia")
                 .HasAnnotation("ProductVersion", "9.0.23")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
@@ -54,7 +55,7 @@ namespace Vitalia.Api.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Alergias");
+                    b.ToTable("Alergias", "vitalia");
                 });
 
             modelBuilder.Entity("Vitalia.Api.Models.Antecedente", b =>
@@ -89,7 +90,7 @@ namespace Vitalia.Api.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Antecedentes");
+                    b.ToTable("Antecedentes", "vitalia");
                 });
 
             modelBuilder.Entity("Vitalia.Api.Models.Consulta", b =>
@@ -130,7 +131,7 @@ namespace Vitalia.Api.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Consultas");
+                    b.ToTable("Consultas", "vitalia");
                 });
 
             modelBuilder.Entity("Vitalia.Api.Models.Estudio", b =>
@@ -168,7 +169,7 @@ namespace Vitalia.Api.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Estudios");
+                    b.ToTable("Estudios", "vitalia");
                 });
 
             modelBuilder.Entity("Vitalia.Api.Models.Medicamento", b =>
@@ -214,7 +215,7 @@ namespace Vitalia.Api.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Medicamentos");
+                    b.ToTable("Medicamentos", "vitalia");
                 });
 
             modelBuilder.Entity("Vitalia.Api.Models.RegistroSalud", b =>
@@ -245,7 +246,7 @@ namespace Vitalia.Api.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("RegistrosSalud");
+                    b.ToTable("RegistrosSalud", "vitalia");
                 });
 
             modelBuilder.Entity("Vitalia.Api.Models.Usuario", b =>
@@ -288,7 +289,7 @@ namespace Vitalia.Api.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Usuarios");
+                    b.ToTable("Usuarios", "vitalia");
                 });
 
             modelBuilder.Entity("Vitalia.Api.Models.Vacuna", b =>
@@ -319,7 +320,7 @@ namespace Vitalia.Api.Migrations
 
                     b.HasIndex("UsuarioId");
 
-                    b.ToTable("Vacunas");
+                    b.ToTable("Vacunas", "vitalia");
                 });
 
             modelBuilder.Entity("Vitalia.Api.Models.Alergia", b =>

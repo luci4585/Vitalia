@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
@@ -14,6 +14,7 @@ namespace Vitalia.Api.Migrations
         {
             migrationBuilder.CreateTable(
                 name: "Usuarios",
+                schema: "vitalia",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -34,6 +35,7 @@ namespace Vitalia.Api.Migrations
 
             migrationBuilder.CreateTable(
                 name: "Alergias",
+                schema: "vitalia",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -51,13 +53,15 @@ namespace Vitalia.Api.Migrations
                     table.ForeignKey(
                         name: "FK_Alergias_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,
-                        principalTable: "Usuarios",
+                        principalTable: "Usuarios",
+                        principalSchema: "vitalia",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Antecedentes",
+                schema: "vitalia",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -75,13 +79,15 @@ namespace Vitalia.Api.Migrations
                     table.ForeignKey(
                         name: "FK_Antecedentes_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,
-                        principalTable: "Usuarios",
+                        principalTable: "Usuarios",
+                        principalSchema: "vitalia",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Consultas",
+                schema: "vitalia",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -101,13 +107,15 @@ namespace Vitalia.Api.Migrations
                     table.ForeignKey(
                         name: "FK_Consultas_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,
-                        principalTable: "Usuarios",
+                        principalTable: "Usuarios",
+                        principalSchema: "vitalia",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Estudios",
+                schema: "vitalia",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -126,13 +134,15 @@ namespace Vitalia.Api.Migrations
                     table.ForeignKey(
                         name: "FK_Estudios_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,
-                        principalTable: "Usuarios",
+                        principalTable: "Usuarios",
+                        principalSchema: "vitalia",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Medicamentos",
+                schema: "vitalia",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -154,13 +164,15 @@ namespace Vitalia.Api.Migrations
                     table.ForeignKey(
                         name: "FK_Medicamentos_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,
-                        principalTable: "Usuarios",
+                        principalTable: "Usuarios",
+                        principalSchema: "vitalia",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
                 name: "RegistrosSalud",
+                schema: "vitalia",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -177,13 +189,15 @@ namespace Vitalia.Api.Migrations
                     table.ForeignKey(
                         name: "FK_RegistrosSalud_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,
-                        principalTable: "Usuarios",
+                        principalTable: "Usuarios",
+                        principalSchema: "vitalia",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
                 name: "Vacunas",
+                schema: "vitalia",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "integer", nullable: false)
@@ -200,50 +214,59 @@ namespace Vitalia.Api.Migrations
                     table.ForeignKey(
                         name: "FK_Vacunas_Usuarios_UsuarioId",
                         column: x => x.UsuarioId,
-                        principalTable: "Usuarios",
+                        principalTable: "Usuarios",
+                        principalSchema: "vitalia",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Alergias_UsuarioId",
-                table: "Alergias",
+                table: "Alergias",
+                schema: "vitalia",
                 column: "UsuarioId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Antecedentes_UsuarioId",
-                table: "Antecedentes",
+                table: "Antecedentes",
+                schema: "vitalia",
                 column: "UsuarioId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Consultas_UsuarioId",
-                table: "Consultas",
+                table: "Consultas",
+                schema: "vitalia",
                 column: "UsuarioId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Estudios_UsuarioId",
-                table: "Estudios",
+                table: "Estudios",
+                schema: "vitalia",
                 column: "UsuarioId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Medicamentos_UsuarioId",
-                table: "Medicamentos",
+                table: "Medicamentos",
+                schema: "vitalia",
                 column: "UsuarioId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RegistrosSalud_UsuarioId",
-                table: "RegistrosSalud",
+                table: "RegistrosSalud",
+                schema: "vitalia",
                 column: "UsuarioId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Usuarios_Email",
-                table: "Usuarios",
+                table: "Usuarios",
+                schema: "vitalia",
                 column: "Email",
                 unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Vacunas_UsuarioId",
-                table: "Vacunas",
+                table: "Vacunas",
+                schema: "vitalia",
                 column: "UsuarioId");
         }
 
@@ -251,28 +274,36 @@ namespace Vitalia.Api.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "Alergias");
+                name: "Alergias",
+                schema: "vitalia");
 
             migrationBuilder.DropTable(
-                name: "Antecedentes");
+                name: "Antecedentes",
+                schema: "vitalia");
 
             migrationBuilder.DropTable(
-                name: "Consultas");
+                name: "Consultas",
+                schema: "vitalia");
 
             migrationBuilder.DropTable(
-                name: "Estudios");
+                name: "Estudios",
+                schema: "vitalia");
 
             migrationBuilder.DropTable(
-                name: "Medicamentos");
+                name: "Medicamentos",
+                schema: "vitalia");
 
             migrationBuilder.DropTable(
-                name: "RegistrosSalud");
+                name: "RegistrosSalud",
+                schema: "vitalia");
 
             migrationBuilder.DropTable(
-                name: "Vacunas");
+                name: "Vacunas",
+                schema: "vitalia");
 
             migrationBuilder.DropTable(
-                name: "Usuarios");
+                name: "Usuarios",
+                schema: "vitalia");
         }
     }
 }

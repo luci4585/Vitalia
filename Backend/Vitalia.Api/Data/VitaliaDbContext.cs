@@ -7,6 +7,9 @@ namespace Vitalia.Api.Data;
 // Puerta de entrada a la base de datos. Cada DbSet se convierte en una tabla.
 public class VitaliaDbContext : DbContext
 {
+    // Esquema de PostgreSQL propio de Vitalia (compartido con otros proyectos en la misma base).
+    public const string Esquema = "vitalia";
+
     public VitaliaDbContext(DbContextOptions<VitaliaDbContext> options) : base(options)
     {
     }
@@ -23,6 +26,9 @@ public class VitaliaDbContext : DbContext
     // Configuración de tablas y relaciones.
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        // Todas las tablas de Vitalia se crean dentro de su propio esquema.
+        modelBuilder.HasDefaultSchema(Esquema);
+
         // Fechas sin zona horaria (como datetime(6) en el esquema anterior de MySQL).
         // Se guardan con Kind = Unspecified para que Npgsql no rechace fechas locales o UTC.
         var fechaSinZona = new ValueConverter<DateTime, DateTime>(
